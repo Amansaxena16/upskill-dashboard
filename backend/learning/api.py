@@ -145,7 +145,7 @@ class CoachListView(APIView):
         return Response(
             [
                 {"id": c.id, "name": c.name, "center": {"code": c.center.code, "name": c.center.name}}
-                for c in Coach.objects.select_related("center")
+                for c in Coach.objects.select_related("center").order_by("center__code", "name")
             ]
         )
 

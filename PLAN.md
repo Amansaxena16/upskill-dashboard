@@ -160,7 +160,7 @@ Done in Claude Design, exported to `design/`. See `design/README.md` for screens
 | When | Work |
 |---|---|
 | Mon 7 Dec | Scaffold ✅ · plan ✅ · UI design ✅ · schema ✅ · models + seed ✅ |
-| Tue 8 Dec | Rules + tests ✅ · API ✅ · core UI |
+| Tue 8 Dec | Rules + tests ✅ · API ✅ · core UI ✅ (RTK Query, toasts) |
 | Wed 9 Dec | Add-ons · mobile polish · README · Loom · submit |
 
 ## 6. Decisions log
