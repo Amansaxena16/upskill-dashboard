@@ -14,7 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import rules
-from .models import Coach, Course, Enrollment, Student
+from .models import Coach, CoachNote, Course, Enrollment, Student
 from .snapshot import current_center, get_as_of, load_catalog, students_with_data, to_learner
 
 LEARNER_ORDER = {
@@ -88,6 +88,22 @@ def course_rows(learner: rules.Learner, as_of):
     return rows
 
 
+def note_json(n: CoachNote):
+    return {
+        "id": n.id,
+        "body": n.body,
+        "created_at": iso(n.created_at),
+        "coach": {"id": n.coach_id, "name": n.coach.name},
+    }
+
+
+def latest_note(student: Student):
+    notes = getattr(student, "notes_newest_first", None)
+    if notes is None:
+        notes = list(student.notes.select_related("coach")[:1])
+    return note_json(notes[0]) if notes else None
+
+
 def summary(student: Student, learner: rules.Learner, as_of):
     strip = rules.activity_strip(learner, as_of)
     courses = course_rows(learner, as_of)
@@ -110,6 +126,7 @@ def summary(student: Student, learner: rules.Learner, as_of):
         "last_active_at": last,
         "at_risk_in_hours": min(warnings, default=None),
         "recommendation": recommendation_json(rules.recommend(learner)),
+        "last_note": latest_note(student),
     }
 
 
@@ -229,3 +246,26 @@ class EnrollView(APIView):
             detail(fresh, to_learner(fresh, load_catalog()), get_as_of()),
             status=status.HTTP_201_CREATED,
         )
+
+
+class NotesView(APIView):
+    """Coach follow-ups on a learner. GET: newest first. POST {"body": "..."}: add one."""
+
+    def get(self, request, student_id):
+        coach = coach_from(request)
+        student = get_object_or_404(Student.objects.in_center(coach.center_id), pk=student_id)
+        return Response([note_json(n) for n in student.notes.select_related("coach")])
+
+    def post(self, request, student_id):
+        coach = coach_from(request)
+        student = get_object_or_404(Student.objects.in_center(coach.center_id), pk=student_id)
+        body = request.data.get("body")
+        if not isinstance(body, str) or not body.strip():
+            raise ValidationError({"body": "Write something before saving the note."})
+        body = body.strip()
+        if len(body) > CoachNote.MAX_LENGTH:
+            raise ValidationError({"body": f"Keep notes under {CoachNote.MAX_LENGTH} characters."})
+        # Same clock as the rest of the dashboard (see get_as_of).
+        note = CoachNote.objects.create(student=student, coach=coach, body=body, created_at=get_as_of())
+        note.coach = coach
+        return Response(note_json(note), status=status.HTTP_201_CREATED)

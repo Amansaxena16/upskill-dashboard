@@ -7,7 +7,7 @@ from django.db.models import Prefetch
 from django.utils import timezone
 
 from . import rules
-from .models import ActivityEvent, CenterMembership, Course, Enrollment, Student
+from .models import ActivityEvent, CenterMembership, CoachNote, Course, Enrollment, Student
 
 
 def get_as_of() -> datetime:
@@ -46,6 +46,11 @@ def students_with_data(queryset=None):
             queryset=Enrollment.objects.prefetch_related(
                 Prefetch("events", queryset=ActivityEvent.objects.only("occurred_at", "enrollment_id"))
             ),
+        ),
+        Prefetch(
+            "notes",
+            queryset=CoachNote.objects.select_related("coach"),
+            to_attr="notes_newest_first",
         ),
         Prefetch(
             "memberships",

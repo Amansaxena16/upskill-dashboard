@@ -208,3 +208,29 @@ class ActivityEvent(models.Model):
         db_table = "activity_event"
         ordering = ["occurred_at"]
         indexes = [models.Index(fields=["enrollment", "occurred_at"], name="activity_enroll_time")]
+
+
+# ---------------------------------------------------------------- coach follow-ups (add-on)
+
+
+class CoachNote(models.Model):
+    """A coach's follow-up on a learner ("Messaged Rohan, restarting Monday").
+    Notes belong to the learner, so they move with them; the author's coach row
+    (and through it, the center) records who wrote it and where."""
+
+    MAX_LENGTH = 500
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="notes")
+    coach = models.ForeignKey(Coach, on_delete=models.PROTECT, related_name="notes")
+    body = models.TextField(max_length=MAX_LENGTH)
+    created_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "coach_note"
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["student", "-created_at"], name="note_student_time")]
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(body=""), name="coach_note_body_not_empty"
+            ),
+        ]

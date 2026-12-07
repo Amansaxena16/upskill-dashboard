@@ -19,6 +19,7 @@ from learning.models import (
     Center,
     CenterMembership,
     Coach,
+    CoachNote,
     Course,
     CoursePrerequisite,
     CourseSkill,
@@ -122,6 +123,7 @@ class Command(BaseCommand):
 
     def wipe(self):
         for model in (
+            CoachNote,
             ActivityEvent,
             Enrollment,
             StudentGoal,
@@ -166,8 +168,10 @@ class Command(BaseCommand):
             c["code"]: Center.objects.create(code=c["code"], name=c["name"], timezone=c["timezone"])
             for c in extra["centers"]
         }
-        for co in extra["coaches"]:
-            Coach.objects.create(center=center[co["center"]], name=co["name"], email=co["email"])
+        coach = {
+            co["email"]: Coach.objects.create(center=center[co["center"]], name=co["name"], email=co["email"])
+            for co in extra["coaches"]
+        }
 
         student = {
             s["id"]: Student.objects.create(code=s["id"], name=s["name"]) for s in students
@@ -218,6 +222,17 @@ class Command(BaseCommand):
             )
         ActivityEvent.objects.bulk_create(events)
 
+        notes = extra.get("notes", [])
+        CoachNote.objects.bulk_create(
+            CoachNote(
+                student=student[n["studentId"]],
+                coach=coach[n["coach"]],
+                body=n["body"],
+                created_at=ts(n["createdAt"]),
+            )
+            for n in notes
+        )
+
         return {
             "skills": len(skill),
             "courses": len(course),
@@ -227,4 +242,5 @@ class Command(BaseCommand):
             "memberships": len(extra["memberships"]),
             "enrollments": len(enrollment),
             "activity events": len(events),
+            "coach notes": len(notes),
         }

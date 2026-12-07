@@ -1,12 +1,16 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 import { baseQuery } from './baseQuery'
-import type { Coach, Meta, StudentDetail, StudentSummary } from './types'
+import type { Coach, CoachNote, Meta, StudentDetail, StudentSummary } from './types'
 
 const coachHeader = (coachId: number) => ({ 'X-Coach-Id': String(coachId) })
 
 export interface StudentArgs {
   coachId: number
   studentId: number
+}
+
+export interface AddNoteArgs extends StudentArgs {
+  body: string
 }
 
 export interface EnrollArgs extends StudentArgs {
@@ -25,7 +29,7 @@ export interface EnrollArgs extends StudentArgs {
 export const upskillApi = createApi({
   reducerPath: 'upskillApi',
   baseQuery,
-  tagTypes: ['StudentList', 'Student'],
+  tagTypes: ['StudentList', 'Student', 'Notes'],
   keepUnusedDataFor: 120,
   refetchOnReconnect: true,
   endpoints: (build) => ({
@@ -44,6 +48,27 @@ export const upskillApi = createApi({
     getStudent: build.query<StudentDetail, StudentArgs>({
       query: ({ coachId, studentId }) => ({ url: `students/${studentId}/`, headers: coachHeader(coachId) }),
       providesTags: (_r, _e, { coachId, studentId }) => [{ type: 'Student', id: `${coachId}:${studentId}` }],
+    }),
+    getNotes: build.query<CoachNote[], StudentArgs>({
+      query: ({ coachId, studentId }) => ({ url: `students/${studentId}/notes/`, headers: coachHeader(coachId) }),
+      providesTags: (_r, _e, { coachId, studentId }) => [{ type: 'Notes', id: `${coachId}:${studentId}` }],
+    }),
+    addNote: build.mutation<CoachNote, AddNoteArgs>({
+      query: ({ coachId, studentId, body }) => ({
+        url: `students/${studentId}/notes/`,
+        method: 'POST',
+        headers: coachHeader(coachId),
+        body: { body },
+      }),
+      // Notes list refetches; the list's "followed up" line and the learner's last_note too.
+      invalidatesTags: (_r, error, { coachId, studentId }) =>
+        error
+          ? []
+          : [
+              { type: 'Notes', id: `${coachId}:${studentId}` },
+              { type: 'StudentList', id: coachId },
+              { type: 'Student', id: `${coachId}:${studentId}` },
+            ],
     }),
     enroll: build.mutation<StudentDetail, EnrollArgs>({
       query: ({ coachId, studentId, courseId }) => ({
@@ -75,4 +100,6 @@ export const {
   useGetStudentsQuery,
   useGetStudentQuery,
   useEnrollMutation,
+  useGetNotesQuery,
+  useAddNoteMutation,
 } = upskillApi

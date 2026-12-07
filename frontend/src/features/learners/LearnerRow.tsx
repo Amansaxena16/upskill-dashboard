@@ -3,7 +3,7 @@ import type { StudentSummary } from '../../api/types'
 import { ActivityStrip } from '../../components/ActivityStrip'
 import { StatusBadge } from '../../components/StatusBadge'
 import { TagList } from '../../components/Tag'
-import { plural } from '../../lib/format'
+import { lastActiveLabel, plural } from '../../lib/format'
 import { LastActive } from './LastActive'
 
 /** One learner in the triage list. A grid row on desktop, a card on phones (CSS only). */
@@ -41,6 +41,11 @@ export function LearnerRow({ s, asOf }: { s: StudentSummary; asOf: string }) {
           </>
         ) : (
           <span className="muted">Nothing left to recommend</span>
+        )}
+        {s.last_note && (
+          <span className="followed-up mono" title={s.last_note.body}>
+            followed up {lastActiveLabel(s.last_note.created_at, asOf)}
+          </span>
         )}
       </span>
     </Link>

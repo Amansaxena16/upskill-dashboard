@@ -161,7 +161,7 @@ Done in Claude Design, exported to `design/`. See `design/README.md` for screens
 |---|---|
 | Mon 7 Dec | Scaffold ✅ · plan ✅ · UI design ✅ · schema ✅ · models + seed ✅ |
 | Tue 8 Dec | Rules + tests ✅ · API ✅ · core UI ✅ (RTK Query, toasts) |
-| Wed 9 Dec | Add-ons · mobile polish · README · Loom · submit |
+| Wed 9 Dec | Add-ons ✅ (triage list, coach follow-ups) · README · Loom · submit |
 
 ## 6. Decisions log
 - Prerequisite "complete" = **100 %** (skills use 80 %).

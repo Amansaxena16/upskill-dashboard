@@ -23,6 +23,8 @@ erDiagram
     STUDENT ||--o{ ENROLLMENT : takes
     COURSE ||--o{ ENROLLMENT : "taken in"
     ENROLLMENT ||--o{ ACTIVITY_EVENT : logs
+    STUDENT ||--o{ COACH_NOTE : "followed up"
+    COACH ||--o{ COACH_NOTE : writes
 ```
 
 ## Tables
@@ -53,6 +55,13 @@ erDiagram
 | `enrollment` | `id`, `student_id`, `course_id`, `enrolled_at`, `completed_lessons` | PK `id` · **UNIQUE (`student_id`, `course_id`)** · CHECK `completed_lessons >= 0` (≤ `total_lessons` checked in app, cross-table) |
 | `activity_event` | `id`, `enrollment_id`, `occurred_at`, `kind` (`lesson` / `seed`) | PK `id` · FK → `enrollment` CASCADE · INDEX (`enrollment_id`, `occurred_at`) |
 
+### Add-on: coach follow-ups
+| Table | Columns | Keys & constraints |
+|---|---|---|
+| `coach_note` | `id`, `student_id`, `coach_id`, `body` (≤ 500), `created_at` | PK `id` · FK `student` CASCADE · FK `coach` PROTECT · CHECK `body <> ''` · INDEX (`student_id`, `created_at` DESC) |
+
+A note is about the learner, so it follows them if they move; `coach_id` records who wrote it (and so which center). Only coaches of the learner's current center can read or add notes.
+
 Why `activity_event` instead of a `last_active_at` column: "active days in the last 7 days" needs *every* active day, not just the last one. `last_active_at` = `MAX(occurred_at)`. The seed only gives one timestamp per course, so it writes one `seed` event each; real usage writes one `lesson` event per lesson.
 
 Primary keys are `bigint` identities. The JSON ids (`s1`, `c1`) are kept as `code` only so seeding is idempotent and traceable.
@@ -74,7 +83,7 @@ Enroll (`POST`) checks in one transaction: learner is in the coach's center → 
 ## Multi-center
 - **Shared:** `skill`, `course`, `course_skill`, `course_prerequisite`. One catalog; a new center needs no copy of it.
 - **Per center:** `center`, `coach`, `center_membership`.
-- **Per learner, follows them:** `student`, `student_goal`, `enrollment`, `activity_event`.
+- **Per learner, follows them:** `student`, `student_goal`, `enrollment`, `activity_event`, `coach_note` (author kept).
 - **Coach sees only their center:** every learner query starts from `center_membership WHERE center_id = coach.center_id AND ended_at IS NULL`. A learner outside it returns **404** (not 403, so ids don't leak). Implemented once as a queryset manager, used by every view.
 - **Learner moves:** in one transaction set `ended_at = now()` on the current membership and insert a new one. History stays; the partial unique index guarantees there is never two current centers. The old coach loses access immediately, the new coach sees full history.
 - **Later, not now:** per-center course availability (`center_course` join table) if a center does not offer a course; an `organization` table above `center` if Path Saathi ever runs several orgs; coach ↔ center many-to-many for coaches who cover two centers. Postgres row-level security keyed on `center_id` is the hardening step once there is real auth.

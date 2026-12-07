@@ -23,6 +23,13 @@ export interface ActivityDay {
   active: boolean
 }
 
+export interface CoachNote {
+  id: number
+  body: string
+  created_at: string
+  coach: { id: number; name: string }
+}
+
 export interface StudentSummary {
   id: number
   code: string
@@ -36,6 +43,7 @@ export interface StudentSummary {
   last_active_at: string | null
   at_risk_in_hours: number | null
   recommendation: Recommendation | null
+  last_note: CoachNote | null
 }
 
 export interface CourseRow {

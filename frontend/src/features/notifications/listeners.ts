@@ -20,6 +20,13 @@ notificationListener.startListening({
 })
 
 notificationListener.startListening({
+  matcher: upskillApi.endpoints.addNote.matchFulfilled,
+  effect: (_action, api) => {
+    api.dispatch(notify('success', 'Follow-up saved.'))
+  },
+})
+
+notificationListener.startListening({
   matcher: isRejectedWithValue,
   effect: (action, api) => {
     const error = action.payload as ApiError | undefined

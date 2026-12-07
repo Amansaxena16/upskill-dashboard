@@ -5,6 +5,7 @@ import { useEnrollMutation, useGetMetaQuery, useGetStudentQuery } from '../../ap
 import type { Coach, StudentDetail } from '../../api/types'
 import { ErrorState, Section, SkeletonRows } from '../../components/States'
 import { CourseLedger } from './CourseLedger'
+import { FollowUps } from './FollowUps'
 import { LearnerRail } from './LearnerRail'
 import { LearnerSummary } from './LearnerSummary'
 import { RecommendCard } from './RecommendCard'
@@ -93,6 +94,10 @@ function LearnerBody({ s, coach, asOf }: { s: StudentDetail; coach: Coach; asOf:
           error={asApiError(enrollState.error)}
           onEnroll={onEnroll}
         />
+      </Section>
+
+      <Section title="Follow-ups" id="followups-heading">
+        <FollowUps coach={coach} studentId={s.id} firstName={firstName} asOf={asOf} />
       </Section>
     </div>
   )

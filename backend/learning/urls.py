@@ -8,4 +8,5 @@ urlpatterns = [
     path("students/", api.StudentListView.as_view()),
     path("students/<int:student_id>/", api.StudentDetailView.as_view()),
     path("students/<int:student_id>/enrollments/", api.EnrollView.as_view()),
+    path("students/<int:student_id>/notes/", api.NotesView.as_view()),
 ]

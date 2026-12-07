@@ -641,6 +641,55 @@ code {
   font-size: 13px;
 }
 
+/* ---------------------------------------------------------------- follow-ups (add-on) */
+.followed-up {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--grey);
+}
+.followups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+.followups__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.followups__form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  padding: var(--s2) var(--s3);
+  font: inherit;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.followups__form textarea[aria-invalid] {
+  border-color: var(--risk);
+}
+.followups__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.followups__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.followups__item {
+  padding: var(--s3) 0;
+  border-bottom: var(--hair);
+}
+.followups__item p {
+  margin-top: 2px;
+}
+
 /* ---------------------------------------------------------------- toasts */
 .toaster {
   position: fixed;

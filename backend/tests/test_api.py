@@ -127,3 +127,35 @@ def test_enroll_bad_body_is_400(meera):
     url = f"/api/students/{sid('s4')}/enrollments/"
     assert meera.post(url, {}, format="json").status_code == 400
     assert meera.post(url, {"course_id": 999999}, format="json").status_code == 400
+
+
+# ---------------------------------------------------------------- coach notes (add-on)
+
+
+def test_seeded_note_shows_on_summary(meera):
+    rohan = next(r for r in meera.get("/api/students/").json() if r["code"] == "s2")
+    assert rohan["last_note"]["coach"]["name"] == "Coach Meera"
+    assert rohan["last_note"]["body"].startswith("Messaged Rohan")
+
+
+def test_add_note_then_list_newest_first(meera):
+    url = f"/api/students/{sid('s2')}/notes/"
+    r = meera.post(url, {"body": "  Called again, restarting today.  "}, format="json")
+    assert r.status_code == 201 and r.json()["body"] == "Called again, restarting today."
+    bodies = [n["body"] for n in meera.get(url).json()]
+    assert bodies[0] == "Called again, restarting today." and len(bodies) == 2
+    detail = meera.get(f"/api/students/{sid('s2')}/").json()
+    assert detail["last_note"]["body"] == "Called again, restarting today."
+
+
+def test_note_validation(meera):
+    url = f"/api/students/{sid('s2')}/notes/"
+    assert meera.post(url, {"body": "   "}, format="json").status_code == 400
+    assert meera.post(url, {"body": "x" * 501}, format="json").status_code == 400
+    assert meera.post(url, {}, format="json").status_code == 400
+
+
+def test_notes_are_center_scoped(arjun):
+    url = f"/api/students/{sid('s2')}/notes/"
+    assert arjun.get(url).status_code == 404
+    assert arjun.post(url, {"body": "hi"}, format="json").status_code == 404
