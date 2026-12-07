@@ -1,0 +1,14 @@
+services:
+  db:
+    image: docker.io/library/postgres:16
+    container_name: upskill-db
+    environment:
+      POSTGRES_DB: upskill
+      POSTGRES_USER: upskill
+      POSTGRES_PASSWORD: upskill
+    ports:
+      - "5433:5432"
+    volumes:
+      - upskill-pgdata:/var/lib/postgresql/data
+volumes:
+  upskill-pgdata:

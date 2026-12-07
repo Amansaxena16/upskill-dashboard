@@ -1,0 +1,34 @@
+{
+  "_note": "Added by the candidate, not part of the company seed. Courses are unchanged.",
+  "centers": [
+    {"code": "A", "name": "Center A", "timezone": "Asia/Kolkata"},
+    {"code": "B", "name": "Center B", "timezone": "Asia/Kolkata"}
+  ],
+  "coaches": [
+    {"name": "Coach Meera", "email": "meera@upskill.example", "center": "A"},
+    {"name": "Coach Arjun", "email": "arjun@upskill.example", "center": "B"}
+  ],
+  "students": [
+    {"id": "s4", "name": "Aman Saxena", "goals": ["react", "sql"]},
+    {"id": "s5", "name": "Kabir Shah", "goals": ["product"]}
+  ],
+  "memberships": [
+    {"studentId": "s1", "center": "A", "startedAt": "2026-08-01T09:00:00+05:30", "endedAt": null},
+    {"studentId": "s2", "center": "A", "startedAt": "2026-07-15T09:00:00+05:30", "endedAt": null},
+    {"studentId": "s3", "center": "A", "startedAt": "2026-09-01T09:00:00+05:30", "endedAt": null},
+    {"studentId": "s4", "center": "A", "startedAt": "2026-09-20T09:00:00+05:30", "endedAt": null},
+    {"studentId": "s5", "center": "A", "startedAt": "2026-08-10T09:00:00+05:30", "endedAt": "2026-09-20T18:00:00+05:30"},
+    {"studentId": "s5", "center": "B", "startedAt": "2026-09-20T18:00:00+05:30", "endedAt": null}
+  ],
+  "enrollments": [
+    {"studentId": "s4", "courseId": "c1", "enrolledAt": "2026-09-22T10:00:00+05:30"}
+  ],
+  "progress": [
+    {"studentId": "s4", "courseId": "c1", "completedLessons": 7}
+  ],
+  "activity": [
+    {"studentId": "s4", "courseId": "c1", "occurredAt": "2026-09-30T19:30:00+05:30"},
+    {"studentId": "s4", "courseId": "c1", "occurredAt": "2026-10-03T11:00:00+05:30"},
+    {"studentId": "s4", "courseId": "c1", "occurredAt": "2026-10-06T09:30:00+05:30"}
+  ]
+}

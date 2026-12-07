@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E6E1D6;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1A1A17;-webkit-font-smoothing:antialiased}
+a{color:#1A1A17;text-decoration:underline;text-underline-offset:2px}
+a:hover{color:#D9480F}
+input::placeholder{color:#8C877C}
+.dv-turn{padding:48px 56px 40px;border-bottom:1px solid #D0C9BB;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:12px;margin:0 0 24px}
+.dv-tid{font:500 11px 'IBM Plex Mono',monospace;padding:3px 7px;background:#1A1A17;color:#F4F1EA;border-radius:2px;text-decoration:none}
+.dv-tname{font:400 28px/1.1 'Instrument Serif',serif;color:#1A1A17}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:500 11px 'IBM Plex Mono',monospace;padding:2px 6px;background:rgba(26,26,23,.08);color:#1A1A17;border-radius:2px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 'IBM Plex Sans',sans-serif;color:#6B675E}
+.dv-card{flex:none;background:#F4F1EA;border:1px solid #CFC8B9;border-radius:2px;overflow:hidden}
+.dv-opt:target .dv-oid{background:#D9480F;color:#fff}
+.dv-next{margin:24px 0 0;font:12px/1.5 'IBM Plex Sans',sans-serif;color:#6B675E}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t0" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:880px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Upskill · Coach dashboard · Design file</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1">Who is slipping, and what should each learner do next?</div>
+    <div style="font-size:14px;line-height:1.6;color:#6B675E;text-wrap:pretty">Coach's ledger, not a course catalog. Paper, ink, hairlines; serif for people, Plex Sans for UI, Plex Mono for every number. Vermilion and moss are the only colours. Data evaluated at Tue 06 Oct 2026, 12:00 IST, so the 7-day strip runs Wed 30 Sep → Tue 06 Oct. <strong style="color:#1A1A17;font-weight:500">Assumption:</strong> Aman's activity (not in the brief) is set to 3/7 including today. Artboards <a class="dv-oid" href="#1a">1a</a> and <a class="dv-oid" href="#2a">2a</a> are live: search, click rows, switch learners, and enroll Aman.</div>
+  </div>
+</section>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">01</a><span class="dv-tname">Coach triage</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Desktop · 1440 · at-risk first · click a row to open it in <a class="dv-oid" href="#2a">2a</a></div>
+      <div class="dv-card" style="width:1440px">
+        <header style="display:flex;align-items:center;gap:24px;padding:20px 48px;border-bottom:1px solid #D9D3C7">
+          <div style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1;letter-spacing:-.01em">Upskill</div>
+          <div style="width:1px;height:20px;background:#D9D3C7"></div>
+          <div style="font-size:14px">Coach Meera <span style="color:#6B675E">· Center A</span></div>
+          <div style="flex:1"></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#6B675E;border:1px solid #D9D3C7;padding:4px 8px;border-radius:2px;font-variant-numeric:tabular-nums">AS OF 06 OCT 2026, 12:00 IST</div>
+        </header>
+        <div style="padding:40px 48px 56px;display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;align-items:flex-end;gap:32px">
+            <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+              <div style="font-family:'Instrument Serif',serif;font-size:48px;line-height:1">Your learners</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B675E;font-variant-numeric:tabular-nums;display:flex;gap:16px">
+                <span>4 learners</span><span style="color:#D9480F">1 at risk</span><span style="color:#2F6B3A">3 on track</span><span>7 enrolments</span>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:10px;width:380px;height:40px;border:1px solid #1A1A17;border-radius:2px;padding:0 12px;background:#FAF8F3">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">↳</span>
+              <input value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" placeholder="Jump to a learner…" style="flex:1;border:0;outline:0;background:transparent;font:400 14px 'IBM Plex Sans',sans-serif;color:#1A1A17">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E;border:1px solid #D9D3C7;padding:1px 5px;border-radius:2px">/</span>
+            </label>
+          </div>
+
+          <div style="display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:220px 190px 150px 72px 128px 96px minmax(0,1fr) 16px;gap:20px;padding:0 0 10px;border-bottom:1px solid #1A1A17;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B675E">
+              <span>Learner</span><span>Goals</span><span>Active · last 7d</span><span style="text-align:right">Courses</span><span>Worst status</span><span style="text-align:right">Last active</span><span>Next move</span><span></span>
+            </div>
+            <sc-for list="{{ triage }}" as="l" hint-placeholder-count="4">
+              <sc-if value="{{ l.showGroup }}">
+                <div style="display:flex;align-items:baseline;gap:8px;padding:20px 0 8px;border-bottom:1px solid #D9D3C7;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:{{ l.groupColor }}">{{ l.groupLabel }}</div>
+              </sc-if>
+              <div onClick="{{ l.open }}" style="display:grid;grid-template-columns:220px 190px 150px 72px 128px 96px minmax(0,1fr) 16px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid #D9D3C7;cursor:pointer" style-hover="background:#ECE7DC">
+                <span style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.1">{{ l.name }}</span>
+                <span style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ l.goals }}" as="g"><span style="font-size:12px;line-height:18px;padding:0 6px;border:1px solid #D9D3C7;border-radius:2px;color:#3A3833">{{ g }}</span></sc-for>
+                </span>
+                <span style="display:flex;align-items:center;gap:10px">
+                  <span style="display:flex;gap:3px"><sc-for list="{{ l.days }}" as="d"><span style="width:10px;height:10px;box-sizing:border-box;background:{{ d.bg }};border:1px solid {{ d.bd }}"></span></sc-for></span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-variant-numeric:tabular-nums">{{ l.daysLabel }}</span>
+                </span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;font-variant-numeric:tabular-nums">{{ l.courseCount }}</span>
+                <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+                  <sc-if value="{{ l.isRisk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#D9480F"></span>At risk</span></sc-if>
+                  <sc-if value="{{ l.isOk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span></sc-if>
+                  <sc-if value="{{ l.hasSoon }}"><span style="display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;white-space:nowrap">{{ l.soon }}</span></sc-if>
+                </span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:{{ l.lastColor }}">{{ l.last }}</span>
+                <span style="font-size:14px;color:#3A3833;text-wrap:pretty">{{ l.short }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;color:#6B675E">→</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noResults }}">
+              <div style="padding:24px 0;border-bottom:1px solid #D9D3C7;font-size:14px;color:#6B675E">No learner matches “{{ q }}”. Search by first or last name.</div>
+            </sc-if>
+          </div>
+          <div style="font-size:12px;color:#6B675E">Sorted: at risk first, then by fewest active days. A learner's status is their worst course status.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Phone · 390</div>
+      <div class="dv-card" style="width:390px;height:844px;position:relative">
+        <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-family:'IBM Plex Mono',monospace;font-size:13px"><span>12:00</span><span style="font-size:11px;color:#6B675E">●●● ▮</span></div>
+        <div style="padding:8px 20px 16px;border-bottom:1px solid #D9D3C7;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">Upskill</div>
+            <div style="font-size:13px">Coach Meera <span style="color:#6B675E">· Center A</span></div>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em;color:#6B675E">AS OF 06 OCT 2026, 12:00 IST</div>
+          <div style="display:flex;align-items:center;gap:8px;height:44px;border:1px solid #1A1A17;border-radius:2px;padding:0 12px;background:#FAF8F3;font-size:15px;color:#8C877C"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">↳</span>Jump to a learner…</div>
+        </div>
+        <div style="height:668px;overflow:auto">
+          <sc-for list="{{ triageAll }}" as="l" hint-placeholder-count="4">
+            <sc-if value="{{ l.showGroup }}">
+              <div style="padding:16px 20px 6px;border-bottom:1px solid #D9D3C7;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:{{ l.groupColor }}">{{ l.groupLabel }}</div>
+            </sc-if>
+            <div style="padding:16px 20px;border-bottom:1px solid #D9D3C7;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <span style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.1">{{ l.name }}</span>
+                <sc-if value="{{ l.isRisk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#D9480F"></span>At risk</span></sc-if>
+                <sc-if value="{{ l.isOk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span></sc-if>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ l.goals }}" as="g"><span style="font-size:12px;line-height:18px;padding:0 6px;border:1px solid #D9D3C7;border-radius:2px;color:#3A3833">{{ g }}</span></sc-for></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-variant-numeric:tabular-nums;color:#6B675E">
+                <span style="display:flex;gap:3px"><sc-for list="{{ l.days }}" as="d"><span style="width:10px;height:10px;box-sizing:border-box;background:{{ d.bg }};border:1px solid {{ d.bd }}"></span></sc-for></span>
+                <span style="color:#1A1A17">{{ l.daysLabel }}</span><span>·</span><span>{{ l.courseCount }} courses</span><span>·</span><span style="color:{{ l.lastColor }}">{{ l.last }}</span><sc-if value="{{ l.hasSoon }}"><span style="display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;white-space:nowrap">{{ l.soon }}</span></sc-if>
+              </div>
+              <div style="font-size:14px;color:#3A3833;display:flex;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;color:#6B675E">→</span>{{ l.short }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="dv-turn" id="t2">
+  <div class="dv-thd"><a class="dv-tid" href="#t2">02</a><span class="dv-tname">Learner detail</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="2a">
+      <div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Desktop · 1440 · switch learners in the rail · Aman's Enroll is live</div>
+      <div class="dv-card" style="width:1440px">
+        <header style="display:flex;align-items:center;gap:24px;padding:20px 48px;border-bottom:1px solid #D9D3C7">
+          <div style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1;letter-spacing:-.01em">Upskill</div>
+          <div style="width:1px;height:20px;background:#D9D3C7"></div>
+          <div style="font-size:14px">Coach Meera <span style="color:#6B675E">· Center A</span></div>
+          <div style="flex:1"></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#6B675E;border:1px solid #D9D3C7;padding:4px 8px;border-radius:2px">AS OF 06 OCT 2026, 12:00 IST</div>
+        </header>
+        <div style="display:grid;grid-template-columns:280px minmax(0,1fr)">
+          <aside style="border-right:1px solid #D9D3C7;padding:24px 0;display:flex;flex-direction:column">
+            <div style="padding:0 24px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">← All learners · 4</div>
+            <sc-for list="{{ triageAll }}" as="l" hint-placeholder-count="4">
+              <div onClick="{{ l.open }}" style="display:flex;flex-direction:column;gap:6px;padding:12px 24px;border-top:1px solid #D9D3C7;cursor:pointer;background:{{ l.railBg }}" style-hover="background:#ECE7DC">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="width:6px;height:6px;background:{{ l.statusColor }}"></span>
+                  <span style="font-family:'Instrument Serif',serif;font-size:20px;line-height:1.1;flex:1">{{ l.name }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ l.lastColor }}">{{ l.last }}</span>
+                </div>
+                <div style="display:flex;gap:2px;padding-left:14px"><sc-for list="{{ l.days }}" as="d"><span style="width:7px;height:7px;box-sizing:border-box;background:{{ d.bg }};border:1px solid {{ d.bd }}"></span></sc-for></div>
+              </div>
+            </sc-for>
+          </aside>
+
+          <main style="padding:40px 56px 64px;display:flex;flex-direction:column;gap:48px;max-width:1000px">
+            <section style="display:flex;flex-direction:column;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Learner · Center A</div>
+                <div style="display:flex;align-items:baseline;gap:20px">
+                  <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:.95;letter-spacing:-.01em">{{ d.name }}</h1>
+                  <sc-if value="{{ d.isRisk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#D9480F"></span>At risk</span></sc-if>
+                  <sc-if value="{{ d.isOk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span></sc-if>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:32px;padding-top:20px;border-top:1px solid #D9D3C7">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Goals</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ d.goals }}" as="g"><span style="font-size:13px;line-height:22px;padding:0 8px;border:1px solid #D9D3C7;border-radius:2px">{{ g }}</span></sc-for></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Earned skills</div>
+                  <sc-if value="{{ d.hasEarned }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ d.earned }}" as="s"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:22px;padding:0 8px;border:1px solid #1A1A17;border-radius:2px;display:inline-flex;gap:6px">{{ s.check }}{{ s.label }}</span></sc-for></div>
+                    <div style="font-size:12px;color:#6B675E">✓ = one of {{ d.first }}'s goal skills</div>
+                  </sc-if>
+                  <sc-if value="{{ d.noEarned }}">
+                    <div style="font-size:14px;color:#6B675E;line-height:1.5;text-wrap:pretty;max-width:360px">No skills earned yet — a skill is earned at <span style="font-family:'IBM Plex Mono',monospace;color:#1A1A17">80%</span> of a course that teaches it.</div>
+                  </sc-if>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Active · last 7 days</div>
+                  <div style="display:flex;align-items:flex-end;gap:14px">
+                    <div style="display:flex;gap:4px"><sc-for list="{{ d.days }}" as="x"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:16px;height:16px;box-sizing:border-box;background:{{ x.bg }};border:1px solid {{ x.bd }}"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675E">{{ x.d }}</span></div></sc-for></div>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:18px;line-height:16px;padding-bottom:18px">{{ d.daysLabel }}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section style="display:flex;flex-direction:column">
+              <div style="display:flex;align-items:baseline;gap:12px;padding-bottom:16px">
+                <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">My courses</h2>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B675E">{{ d.courseCount }}</span>
+              </div>
+              <sc-if value="{{ d.justEnrolled }}">
+                <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #2F6B3A;font-size:14px;color:#2F6B3A">
+                  <span style="font-family:'IBM Plex Mono',monospace">✓</span><span>Enrolled {{ d.first }} in SQL Fundamentals. Added to the top at <span style="font-family:'IBM Plex Mono',monospace">0%</span>.</span>
+                  <span style="flex:1"></span><span onClick="{{ resetEnroll }}" style="font-size:12px;color:#6B675E;text-decoration:underline;cursor:pointer">Reset demo</span>
+                </div>
+              </sc-if>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 230px 210px 96px;gap:24px;padding:0 0 10px;border-bottom:1px solid #1A1A17;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B675E">
+                <span>Course</span><span>Lessons</span><span>Status</span><span style="text-align:right">Last active</span>
+              </div>
+              <sc-for list="{{ d.courses }}" as="c" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) 230px 210px 96px;gap:24px;align-items:start;padding:16px 0;border-bottom:1px solid #D9D3C7;background:{{ c.rowBg }}">
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:16px;font-weight:500">{{ c.title }}</span><sc-if value="{{ c.isNew }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#2F6B3A">NEW</span></sc-if></div>
+                    <sc-if value="{{ c.hasWarn }}">
+                      <div style="display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.4;color:#3A3833"><span style="flex:none;width:14px;height:14px;border:1px solid #D9480F;color:#D9480F;font:500 10px/12px 'IBM Plex Mono',monospace;text-align:center;box-sizing:border-box;margin-top:2px">!</span>{{ c.warn }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;padding-top:2px">
+                    <span style="display:flex;gap:2px"><sc-for list="{{ c.ticks }}" as="t"><span style="width:4px;height:14px;background:{{ t.bg }}"></span></sc-for></span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-variant-numeric:tabular-nums">{{ c.pct }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <sc-if value="{{ c.isRisk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#D9480F"></span>At risk</span></sc-if>
+                    <sc-if value="{{ c.isOk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span></sc-if>
+                    <sc-if value="{{ c.isDone }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #1A1A17;color:#1A1A17;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px;white-space:nowrap"><span>✓</span><span style="text-decoration:line-through">Completed</span></span></sc-if>
+                    <sc-if value="{{ c.hasSoon }}"><span style="display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;white-space:nowrap">{{ c.soon }}</span></sc-if>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9480F">{{ c.note }}</span>
+                  </div>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;color:{{ c.lastColor }}">{{ c.last }}</span>
+                </div>
+              </sc-for>
+            </section>
+
+            <section style="display:flex;flex-direction:column;gap:16px">
+              <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">Recommend next</h2>
+              <div style="border:1px solid #1A1A17;border-radius:2px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Next move · for {{ d.first }}</div>
+                  <div style="font-family:'Instrument Serif',serif;font-size:36px;line-height:1.05">{{ d.rec.title }}</div>
+                  <div style="font-size:16px;line-height:1.5;color:#1A1A17;text-wrap:pretty">{{ d.rec.reason }}</div>
+                  <sc-if value="{{ d.rec.hasTip }}"><div style="font-size:14px;line-height:1.5;color:#6B675E;padding-top:8px;border-top:1px solid #D9D3C7;margin-top:4px"><span style="color:#1A1A17;font-weight:500">Tip:</span> {{ d.rec.tip }}</div></sc-if>
+                  <sc-if value="{{ d.rec.hasLeft }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">{{ d.rec.left }}</div></sc-if>
+                </div>
+                <sc-if value="{{ d.showEnroll }}">
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                    <sc-if value="{{ d.enrollIdle }}"><button onClick="{{ enroll }}" style="height:44px;padding:0 24px;background:#1A1A17;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif;cursor:pointer" style-hover="background:#000">Enroll in SQL Fundamentals</button></sc-if>
+                    <sc-if value="{{ d.enrollPending }}"><button disabled style="height:44px;padding:0 24px;background:#6B675E;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif;cursor:wait;display:flex;align-items:center;gap:10px"><span style="font-family:'IBM Plex Mono',monospace">···</span>Enrolling…</button></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="2b">
+      <div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Phone · 390 · Aman · thumb-zone Enroll</div>
+      <div class="dv-card" style="width:390px;height:844px;position:relative">
+        <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-family:'IBM Plex Mono',monospace;font-size:13px"><span>12:00</span><span style="font-size:11px;color:#6B675E">●●● ▮</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:44px;border-bottom:1px solid #D9D3C7">
+          <span style="font-size:15px">‹ Learners</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675E">AS OF 06 OCT 2026, 12:00 IST</span>
+        </div>
+        <div style="height:756px;overflow:auto;box-sizing:border-box">
+          <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #D9D3C7">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Learner · Center A</div>
+            <div style="font-family:'Instrument Serif',serif;font-size:48px;line-height:.95">{{ m.name }}</div>
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Goals</div><div style="display:flex;gap:6px"><sc-for list="{{ m.goals }}" as="g"><span style="font-size:13px;line-height:22px;padding:0 8px;border:1px solid #D9D3C7;border-radius:2px">{{ g }}</span></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Earned skills</div><div style="font-size:14px;color:#6B675E;line-height:1.5">No skills earned yet — a skill is earned at <span style="font-family:'IBM Plex Mono',monospace;color:#1A1A17">80%</span> of a course that teaches it.</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Active · last 7 days</div>
+              <div style="display:flex;align-items:flex-end;gap:12px"><div style="display:flex;gap:4px"><sc-for list="{{ m.days }}" as="x"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:16px;height:16px;box-sizing:border-box;background:{{ x.bg }};border:1px solid {{ x.bd }}"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675E">{{ x.d }}</span></div></sc-for></div><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;padding-bottom:18px">{{ m.daysLabel }}</span></div>
+            </div>
+          </div>
+          <div style="padding:24px 20px 8px;display:flex;align-items:baseline;gap:10px"><span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">My courses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">{{ m.courseCount }}</span></div>
+          <sc-if value="{{ m.justEnrolled }}"><div style="margin:0 20px;padding:8px 0;border-top:1px solid #2F6B3A;font-size:13px;color:#2F6B3A">✓ Enrolled in SQL Fundamentals.</div></sc-if>
+          <div style="border-top:1px solid #1A1A17;margin:0 20px">
+            <sc-for list="{{ m.courses }}" as="c" hint-placeholder-count="1">
+              <div style="padding:14px 0;border-bottom:1px solid #D9D3C7;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:16px;font-weight:500">{{ c.title }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:{{ c.lastColor }}">{{ c.last }}</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><span style="display:flex;gap:2px"><sc-for list="{{ c.ticks }}" as="t"><span style="width:4px;height:14px;background:{{ t.bg }}"></span></sc-for></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">{{ c.pct }}</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-if value="{{ c.isOk }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span></sc-if>
+                  <sc-if value="{{ c.hasSoon }}"><span style="display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;white-space:nowrap">{{ c.soon }}</span></sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">Recommend next</span>
+            <div style="border:1px solid #1A1A17;border-radius:2px;padding:20px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Next move · for Aman</div>
+              <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">{{ m.rec.title }}</div>
+              <div style="font-size:15px;line-height:1.5">{{ m.rec.reason }}</div>
+            </div>
+          </div>
+          <div style="height:117px;flex:none"></div>
+        </div>
+        <sc-if value="{{ m.showEnroll }}">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:93px;box-sizing:border-box;padding:12px 20px 28px;background:#F4F1EA;border-top:1px solid #D9D3C7">
+            <sc-if value="{{ m.enrollIdle }}"><button onClick="{{ enroll }}" style="width:100%;height:52px;background:#1A1A17;color:#F4F1EA;border:0;border-radius:2px;font:500 16px 'IBM Plex Sans',sans-serif;cursor:pointer">Enroll in SQL Fundamentals</button></sc-if>
+            <sc-if value="{{ m.enrollPending }}"><button disabled style="width:100%;height:52px;background:#6B675E;color:#F4F1EA;border:0;border-radius:2px;font:500 16px 'IBM Plex Sans',sans-serif">Enrolling…</button></sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="dv-turn" id="t3">
+  <div class="dv-thd"><a class="dv-tid" href="#t3">03</a><span class="dv-tname">Enroll flow</span></div>
+  <div class="dv-opts">
+    <div class="dv-opt" id="3a">
+      <div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Pending — button disabled, label changes, no spinner</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box">
+        <div style="border:1px solid #1A1A17;border-radius:2px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Next move · for Aman</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Enroll in SQL Fundamentals</div>
+          <div style="font-size:15px;line-height:1.5">No prerequisites — teaches your goal skill sql.</div>
+          <button disabled style="margin-top:8px;height:44px;background:#6B675E;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif;cursor:wait;display:flex;align-items:center;justify-content:center;gap:10px"><span style="font-family:'IBM Plex Mono',monospace">···</span>Enrolling…</button>
+        </div>
+      </div>
+    </div>
+    <div class="dv-opt" id="3b">
+      <div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Success — new course on top at 0%, inline confirmation</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:12px"><span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">My courses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">2</span></div>
+        <div style="padding:8px 0;border-top:1px solid #2F6B3A;font-size:13px;color:#2F6B3A;display:flex;gap:8px"><span style="font-family:'IBM Plex Mono',monospace">✓</span>Enrolled Aman in SQL Fundamentals · <span style="font-family:'IBM Plex Mono',monospace">06 Oct, 12:00</span></div>
+        <div style="border-top:1px solid #1A1A17">
+          <div style="padding:14px 0;border-bottom:1px solid #D9D3C7;display:flex;flex-direction:column;gap:10px;background:#ECE7DC">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 8px"><span style="font-size:16px;font-weight:500">SQL Fundamentals <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#2F6B3A;font-weight:400">NEW</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">just now</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:0 8px"><span style="display:flex;gap:2px"><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">0/10 · 0%</span></div>
+          </div>
+          <div style="padding:14px 0;border-bottom:1px solid #D9D3C7;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:500">Web Foundations</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">today</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="display:flex;gap:2px"><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#1A1A17"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span><span style="width:4px;height:14px;background:#D9D3C7"></span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">7/12 · 58%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dv-opt" id="3c">
+      <div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Error — no response; button back to Enroll for retry</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box">
+        <div style="border:1px solid #1A1A17;border-radius:2px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Next move · for Aman</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Enroll in SQL Fundamentals</div>
+          <div style="font-size:15px;line-height:1.5">No prerequisites — teaches your goal skill sql.</div>
+          <button style="margin-top:8px;height:44px;background:#1A1A17;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif;cursor:pointer">Enroll</button>
+          <div role="alert" style="display:flex;gap:8px;align-items:flex-start;padding-top:8px;font-size:14px;line-height:1.4;color:#D9480F"><span style="flex:none;width:14px;height:14px;border:1px solid #D9480F;font:500 10px/12px 'IBM Plex Mono',monospace;text-align:center;box-sizing:border-box;margin-top:2px">!</span>Couldn't enroll — the server didn't respond. Try again.</div>
+        </div>
+      </div>
+    </div>
+    <div class="dv-opt" id="3d">
+      <div class="dv-olabel"><a class="dv-oid" href="#3d">3d</a>Already enrolled — no error, list refreshes</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box">
+        <div style="border:1px solid #1A1A17;border-radius:2px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">Next move · for Aman</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">Enroll in SQL Fundamentals</div>
+          <div style="font-size:15px;line-height:1.5">No prerequisites — teaches your goal skill sql.</div>
+          <button disabled style="margin-top:8px;height:44px;background:#6B675E;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif">Enroll</button>
+          <div role="status" style="display:flex;gap:8px;align-items:flex-start;padding-top:8px;font-size:14px;line-height:1.4;color:#6B675E"><span style="flex:none;font-family:'IBM Plex Mono',monospace;color:#1A1A17">↻</span>Already enrolled — refreshing your courses.</div>
+        </div>
+      </div>
+    </div>
+    </div>
+</section>
+
+<section class="dv-turn" id="t4">
+  <div class="dv-thd"><a class="dv-tid" href="#t4">04</a><span class="dv-tname">States</span></div>
+  <div class="dv-opts">
+    <div class="dv-opt" id="4a">
+      <div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Loading — skeleton lines in the ledger's own geometry</div>
+      <div class="dv-card" style="width:900px;padding:40px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+        <div style="width:140px;height:10px;background:#E4DED1"></div>
+        <div style="width:360px;height:56px;background:#E4DED1"></div>
+        <div style="display:grid;grid-template-columns:200px 1fr 220px;gap:32px;padding-top:20px;border-top:1px solid #D9D3C7">
+          <div style="display:flex;flex-direction:column;gap:10px"><div style="width:60px;height:8px;background:#E4DED1"></div><div style="display:flex;gap:6px"><div style="width:52px;height:22px;background:#E4DED1"></div><div style="width:70px;height:22px;background:#E4DED1"></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px"><div style="width:90px;height:8px;background:#E4DED1"></div><div style="display:flex;gap:6px"><div style="width:48px;height:22px;background:#E4DED1"></div><div style="width:48px;height:22px;background:#E4DED1"></div><div style="width:80px;height:22px;background:#E4DED1"></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px"><div style="width:110px;height:8px;background:#E4DED1"></div><div style="display:flex;gap:4px"><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span><span style="width:16px;height:16px;border:1px solid #E4DED1;box-sizing:border-box"></span></div></div>
+        </div>
+        <div style="width:180px;height:28px;background:#E4DED1;margin-top:20px"></div>
+        <div style="border-top:1px solid #D9D3C7">
+          <sc-for list="{{ skelRows }}" as="r" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:1fr 200px 140px 80px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #D9D3C7">
+              <div style="height:12px;background:#E4DED1;width:{{ r.w }}"></div>
+              <div style="display:flex;gap:2px"><sc-for list="{{ r.ticks }}" as="t"><span style="width:4px;height:14px;background:#E4DED1"></span></sc-for></div>
+              <div style="width:84px;height:18px;border:1px solid #E4DED1;box-sizing:border-box"></div>
+              <div style="height:10px;background:#E4DED1;width:48px;justify-self:end"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E;letter-spacing:.04em">LOADING PRIYA NAIR…</div>
+      </div>
+    </div>
+    <div class="dv-opt" id="4b">
+      <div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Empty — no courses / no skills</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Earned skills</div>
+          <div style="font-size:14px;color:#6B675E;line-height:1.5">No skills earned yet — a skill is earned at <span style="font-family:'IBM Plex Mono',monospace;color:#1A1A17">80%</span> of a course that teaches it.</div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:12px"><span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">My courses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">0</span></div>
+          <div style="border-top:1px solid #1A1A17;border-bottom:1px solid #D9D3C7;padding:20px 0;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:2px"><span style="width:4px;height:14px;border:1px dashed #BFB8A9;box-sizing:border-box"></span><span style="width:4px;height:14px;border:1px dashed #BFB8A9;box-sizing:border-box"></span><span style="width:4px;height:14px;border:1px dashed #BFB8A9;box-sizing:border-box"></span></div>
+            <div style="font-size:15px">No courses yet. Start with the recommendation below.</div>
+          </div>
+        </div>
+        <div style="border:1px solid #1A1A17;border-radius:2px;padding:16px 20px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E">↓ Next move</div>
+      </div>
+    </div>
+    <div class="dv-opt" id="4c">
+      <div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>Error — block-level, rest of page still usable</div>
+      <div class="dv-card" style="width:440px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:12px"><span style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1">My courses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675E">—</span></div>
+        <div style="border-top:1px solid #1A1A17;border-bottom:1px solid #D9D3C7;padding:20px 0;display:flex;align-items:center;gap:16px">
+          <span style="flex:none;width:18px;height:18px;border:1px solid #D9480F;color:#D9480F;font:500 12px/16px 'IBM Plex Mono',monospace;text-align:center;box-sizing:border-box">!</span>
+          <span style="flex:1;font-size:15px">Couldn't load Priya's courses.</span>
+          <button style="height:36px;padding:0 16px;background:transparent;color:#1A1A17;border:1px solid #1A1A17;border-radius:2px;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer" style-hover="background:#1A1A17;color:#F4F1EA">Retry</button>
+        </div>
+        <div style="padding-top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">REQUEST FAILED · 12:00:04 IST</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dv-turn" id="t5">
+  <div class="dv-thd"><a class="dv-tid" href="#t5">05</a><span class="dv-tname">System</span></div>
+  <div class="dv-opts">
+    <div class="dv-opt" id="5a">
+      <div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Tokens — colour, type, spacing</div>
+      <div class="dv-card" style="width:720px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+          <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="8">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="height:56px;background:{{ s.hex }};border:1px solid #D9D3C7"></div>
+              <div style="font-size:13px;font-weight:500">{{ s.name }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">{{ s.hex }} · {{ s.use }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-top:1px solid #D9D3C7;padding-top:24px;display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">display · serif 72/68</span><span style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1">Aisha Rahman</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">h2 · serif 32</span><span style="font-family:'Instrument Serif',serif;font-size:32px;line-height:1">My courses</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">name · serif 24</span><span style="font-family:'Instrument Serif',serif;font-size:24px">Rohan Mehta</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">body · sans 16/15/14</span><span style="font-size:16px">It teaches your goal skill dashboards.</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">label · sans 11 caps</span><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Earned skills</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #D9D3C7"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">data · mono 13 tnum</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-variant-numeric:tabular-nums">10/12 · 83% · 8d ago · 06 Oct 2026</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:20px;border-top:1px solid #D9D3C7;padding-top:24px">
+          <sc-for list="{{ spaces }}" as="s" hint-placeholder-count="8">
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div style="width:{{ s.px }};height:{{ s.px }};background:#1A1A17"></div><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675E">{{ s.n }}</span></div>
+          </sc-for>
+          <span style="font-size:12px;color:#6B675E;margin-left:auto">4/8 grid · radius 0–2px · 1px rules</span>
+        </div>
+      </div>
+    </div>
+    <div class="dv-opt" id="5b">
+      <div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>Components</div>
+      <div class="dv-card" style="width:560px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Tick progress · 1 tick = 1 lesson, 4×14, gap 2</div>
+          <sc-for list="{{ tickDemos }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px"><span style="display:flex;gap:2px"><sc-for list="{{ c.ticks }}" as="t"><span style="width:4px;height:14px;background:{{ t.bg }}"></span></sc-for></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">{{ c.pct }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #D9D3C7;padding-top:20px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">7-day strip · oldest → newest, 10px or 16px</div>
+          <sc-for list="{{ stripDemos }}" as="l" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px"><span style="display:flex;gap:3px"><sc-for list="{{ l.days }}" as="d"><span style="width:10px;height:10px;box-sizing:border-box;background:{{ d.bg }};border:1px solid {{ d.bd }}"></span></sc-for></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">{{ l.daysLabel }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #D9D3C7;padding-top:20px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Status badges</div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #D9480F;color:#D9480F;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px"><span style="width:6px;height:6px;background:#D9480F"></span>At risk</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2F6B3A;color:#2F6B3A;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px"><span style="width:6px;height:6px;background:#2F6B3A"></span>On track</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #1A1A17;color:#1A1A17;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:16px"><span>✓</span><span style="text-decoration:line-through">Completed</span></span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9480F">inactive 8 days</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #D9D3C7;padding-top:20px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Tags</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span style="font-size:13px;line-height:22px;padding:0 8px;border:1px solid #D9D3C7;border-radius:2px">goal · react</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:22px;padding:0 8px;border:1px solid #1A1A17;border-radius:2px">skill · css</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:22px;padding:0 8px;border:1px solid #1A1A17;border-radius:2px">✓ frontend</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #D9D3C7;padding-top:20px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B675E;font-weight:500">Buttons · 44px min, square</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button style="height:44px;padding:0 20px;background:#1A1A17;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif">Enroll</button>
+            <button disabled style="height:44px;padding:0 20px;background:#6B675E;color:#F4F1EA;border:0;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif">Enrolling…</button>
+            <button style="height:44px;padding:0 20px;background:transparent;color:#1A1A17;border:1px solid #1A1A17;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif">Retry</button>
+            <button disabled style="height:44px;padding:0 20px;background:transparent;color:#A9A398;border:1px solid #D9D3C7;border-radius:2px;font:500 15px 'IBM Plex Sans',sans-serif">Disabled</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="dv-next">Try next: "make the triage rows denser for 30+ learners" · "add a per-course drill-down" · "show the triage as a weekly calendar instead"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;initialLearner&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aisha&quot;,&quot;Rohan&quot;,&quot;Priya&quot;,&quot;Aman&quot;],&quot;default&quot;:&quot;Aisha&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;groupHeaders&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { sel: null, enroll: 'idle', q: '' };
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const INK = '#1A1A17', RULE = '#D9D3C7', RISK = '#D9480F', OK = '#2F6B3A';
+    const C = { wf: ['Web Foundations', 12], js: ['JavaScript Essentials', 12], rb: ['React Basics', 16], sql: ['SQL Fundamentals', 10], bd: ['Building Dashboards', 12], ur: ['User Research 101', 10] };
+    const DAYS = ['W', 'T', 'F', 'S', 'S', 'M', 'T'];
+    const ticks = (d, n) => Array.from({ length: n }, (_, i) => ({ bg: i < d ? INK : RULE }));
+    const strip = a => a.map((on, i) => ({ bg: on ? INK : 'transparent', bd: on ? INK : '#BFB8A9', d: DAYS[i] }));
+    const enrolled = this.state.enroll === 'done';
+    const RAW = [
+      { id: 'rohan', name: 'Rohan Mehta', goals: ['sql', 'dashboards'], earned: ['sql', 'data'], days: [0,0,0,0,0,0,0], last: '8d ago',
+        courses: [['sql', 10, 'done', '—'], ['bd', 3, 'risk', '8d ago', null, 'inactive 8 days']],
+        rec: { title: 'Finish Building Dashboards', reason: 'It teaches your goal skill dashboards.', left: '3 of 12 lessons done · 9 to go' } },
+      { id: 'priya', name: 'Priya Nair', goals: ['product', 'user-research'], earned: [], days: [0,0,0,1,0,0,0], last: '2d 15h ago', soon: 'at risk in 9h',
+        courses: [['ur', 5, 'ok', '2d 15h ago', null, '', false, 'at risk in 9h']],
+        rec: { title: 'Finish User Research 101', reason: 'It teaches both your goals, product and user-research.', left: '5 of 10 lessons done · 5 to go' } },
+      { id: 'aisha', name: 'Aisha Rahman', goals: ['react', 'frontend'], earned: ['html', 'css', 'frontend', 'javascript'], days: [0,0,0,0,1,1,0], last: '1d ago',
+        courses: [['wf', 12, 'done', '—'], ['js', 10, 'ok', '2d ago'], ['rb', 4, 'ok', '1d ago', "Started before prerequisite 'JavaScript Essentials' was complete."]],
+        rec: { title: 'Finish React Basics', reason: 'It teaches your goal skill react.', tip: 'JavaScript Essentials needs 2 more lessons first.', left: '4 of 16 lessons done · 12 to go' } },
+      { id: 'aman', name: 'Aman Saxena', goals: ['react', 'sql'], earned: [], days: [1,0,0,1,0,0,1], last: 'today',
+        courses: (enrolled ? [['sql', 0, 'ok', 'just now', null, '', true]] : []).concat([['wf', 7, 'ok', 'today']]),
+        rec: enrolled ? { title: 'Start SQL Fundamentals', reason: 'Enrolled just now — lesson 1 of 10 is ready.', left: '0 of 10 lessons done' }
+                      : { title: 'Enroll in SQL Fundamentals', reason: 'No prerequisites — teaches your goal skill sql.', enroll: true } }
+    ];
+    const sel = this.state.sel || (this.props.initialLearner || 'Aisha').toLowerCase();
+    const vm = r => {
+      const worst = r.courses.some(c => c[2] === 'risk') ? 'risk' : 'ok';
+      const courses = r.courses.map(([k, d, s, last, warn, note, isNew, soon]) => ({
+        soon: soon || '', hasSoon: !!soon,
+        title: C[k][0], ticks: ticks(d, C[k][1]), pct: `${d}/${C[k][1]} · ${Math.round(d / C[k][1] * 100)}%`,
+        isRisk: s === 'risk', isOk: s === 'ok', isDone: s === 'done', note: note || '', warn: warn || '', hasWarn: !!warn, last,
+        lastColor: s === 'risk' ? RISK : (last === '—' ? '#6B675E' : INK), isNew: !!isNew, rowBg: isNew ? '#ECE7DC' : 'transparent'
+      }));
+      return {
+        ...r, first: r.name.split(' ')[0], courses, courseCount: courses.length,
+        days: strip(r.days), daysLabel: `${r.days.filter(Boolean).length}/7`,
+        earned: r.earned.map(s => ({ label: s, check: r.goals.includes(s) ? '✓ ' : '' })),
+        hasEarned: r.earned.length > 0, noEarned: r.earned.length === 0,
+        isRisk: worst === 'risk', isOk: worst === 'ok', statusColor: worst === 'risk' ? RISK : OK,
+        lastColor: worst === 'risk' ? RISK : INK, short: r.rec.title, soon: r.soon || '', hasSoon: !!r.soon,
+        rec: { ...r.rec, hasTip: !!r.rec.tip, hasLeft: !!r.rec.left },
+        showEnroll: !!r.rec.enroll, enrollIdle: this.state.enroll === 'idle', enrollPending: this.state.enroll === 'pending',
+        justEnrolled: r.id === 'aman' && enrolled,
+        open: () => this.setState({ sel: r.id }), railBg: r.id === sel ? '#ECE7DC' : 'transparent'
+      };
+    };
+    const all = RAW.map(vm);
+    const group = list => list.map((l, i) => {
+      const first = i === 0 || list[i - 1].isRisk !== l.isRisk;
+      const n = list.filter(x => x.isRisk === l.isRisk).length;
+      return { ...l, showGroup: first && (this.props.groupHeaders ?? true), groupLabel: (l.isRisk ? 'At risk — ' : 'On track — ') + n, groupColor: l.isRisk ? RISK : OK };
+    });
+    const q = this.state.q.trim().toLowerCase();
+    const filtered = all.filter(l => !q || l.name.toLowerCase().includes(q));
+    return {
+      q: this.state.q,
+      onQ: e => this.setState({ q: e.target.value }),
+      onQKey: e => { if (e.key === 'Enter' && filtered[0]) this.setState({ sel: filtered[0].id, q: '' }); },
+      triage: group(filtered), triageAll: group(all), noResults: filtered.length === 0,
+      d: all.find(l => l.id === sel) || all[2],
+      m: all.find(l => l.id === 'aman'),
+      enroll: () => { this.setState({ enroll: 'pending' }); this.t = setTimeout(() => this.setState({ enroll: 'done' }), 1400); },
+      resetEnroll: () => this.setState({ enroll: 'idle' }),
+      skelRows: [{ w: '55%', ticks: ticks(0, 12) }, { w: '68%', ticks: ticks(0, 12) }, { w: '40%', ticks: ticks(0, 10) }],
+      swatches: [
+        { name: 'Paper', hex: '#F4F1EA', use: 'bg' }, { name: 'Ink', hex: '#1A1A17', use: 'text, done' },
+        { name: 'Warm grey', hex: '#6B675E', use: 'secondary' }, { name: 'Rule', hex: '#D9D3C7', use: 'hairlines' },
+        { name: 'Vermilion', hex: '#D9480F', use: 'at risk' }, { name: 'Moss', hex: '#2F6B3A', use: 'on track' },
+        { name: 'Paper 2', hex: '#ECE7DC', use: 'hover, new row' }, { name: 'Skeleton', hex: '#E4DED1', use: 'loading' }
+      ],
+      spaces: [4, 8, 12, 16, 24, 32, 48, 64].map(n => ({ n, px: n + 'px' })),
+      tickDemos: [[12, 12], [10, 12], [4, 16], [0, 10]].map(([d, n]) => ({ ticks: ticks(d, n), pct: `${d}/${n} · ${Math.round(d / n * 100)}%` })),
+      stripDemos: [[0,0,0,0,0,0,0], [0,0,0,0,1,1,0], [1,1,1,1,1,1,1]].map(a => ({ days: strip(a), daysLabel: `${a.filter(Boolean).length}/7` }))
+    };
+  }
+}
+</script>
+</body>
+</html>
