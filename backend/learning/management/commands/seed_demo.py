@@ -41,8 +41,16 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--dir", default=str(DEFAULT_SEED_DIR), help="Seed folder")
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Only seed when there are no courses yet (safe on every container start).",
+        )
 
     def handle(self, *args, **opts):
+        if opts["if_empty"] and Course.objects.exists():
+            self.stdout.write("Data already present, skipping seed (--if-empty).")
+            return
         folder = Path(opts["dir"])
 
         def load(name):

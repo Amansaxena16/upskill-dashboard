@@ -1,0 +1,15 @@
+# Local development: only Postgres, exposed on 5433 for `manage.py runserver`.
+#   docker compose -f compose.dev.yaml up -d
+services:
+  db:
+    image: docker.io/library/postgres:16
+    environment:
+      POSTGRES_DB: upskill
+      POSTGRES_USER: upskill
+      POSTGRES_PASSWORD: upskill
+    ports:
+      - "5433:5432"
+    volumes:
+      - upskill-pgdata:/var/lib/postgresql/data
+volumes:
+  upskill-pgdata:

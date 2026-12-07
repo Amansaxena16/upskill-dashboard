@@ -1,14 +1,52 @@
+# One command: `docker compose up --build`  ->  http://localhost:8080
+# Settings come from .env next to this file (copy .env.example).
 services:
   db:
     image: docker.io/library/postgres:16
-    container_name: upskill-db
     environment:
-      POSTGRES_DB: upskill
-      POSTGRES_USER: upskill
-      POSTGRES_PASSWORD: upskill
-    ports:
-      - "5433:5432"
+      POSTGRES_DB: ${POSTGRES_DB:-upskill}
+      POSTGRES_USER: ${POSTGRES_USER:-upskill}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-upskill}
     volumes:
-      - upskill-pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    image: upskill-backend
+    build:
+      context: ./backend
+      additional_contexts:
+        seed: ./seed
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-upskill}
+      POSTGRES_USER: ${POSTGRES_USER:-upskill}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-upskill}
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
+      UPSKILL_AS_OF: ${UPSKILL_AS_OF:-2026-10-06T12:00:00+05:30}
+      SEED_ON_START: ${SEED_ON_START:-if-empty}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: upskill-frontend
+    build: ./frontend
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
 volumes:
-  upskill-pgdata:
+  pgdata:
