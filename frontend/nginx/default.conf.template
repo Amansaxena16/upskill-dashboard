@@ -1,0 +1,35 @@
+# Rendered at container start by the nginx image (envsubst on ${VARS}).
+# NGINX_LOCAL_RESOLVERS comes from the container's /etc/resolv.conf, so the
+# backend's address is re-resolved and a restarted backend is found again.
+resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # API and Django admin go to the backend container.
+    location ~ ^/(api|admin|static)/ {
+        set $backend ${BACKEND_URL};
+        proxy_pass $backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        proxy_read_timeout 30s;
+    }
+
+    # Hashed build assets can be cached forever.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Client-side routes (/learners/12) fall back to the SPA.
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+}
