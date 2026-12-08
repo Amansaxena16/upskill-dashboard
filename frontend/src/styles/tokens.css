@@ -11,9 +11,9 @@
   --risk: #d9480f;
   --ok: #2f6b3a;
 
-  --serif: 'Instrument Serif', Georgia, serif;
+  --serif: 'PT Serif', Georgia, serif;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --mono: 'IBM Plex Sans', system-ui, sans-serif; /* numbers use tabular-nums for alignment */
 
   --s1: 4px;
   --s2: 8px;
