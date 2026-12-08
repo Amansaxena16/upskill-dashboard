@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { Coach } from '../../api/types'
 import { useAppDispatch } from '../../app/hooks'
 import { coachSelected } from './coachSlice'
@@ -32,6 +32,16 @@ export function ProfileMenu({ coach, coaches }: { coach: Coach; coaches: Coach[]
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuId = useId()
+  const { pathname } = useLocation()
+  // Switching on a learner page: leave the page first, then switch coach. Otherwise the
+  // open learner is re-fetched as the new coach and fails (it's in another center).
+  const pendingCoachId = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (pendingCoachId.current === null || pathname !== '/') return
+    dispatch(coachSelected(pendingCoachId.current))
+    pendingCoachId.current = null
+  }, [pathname, dispatch])
 
   useEffect(() => {
     if (!open) return
@@ -58,8 +68,12 @@ export function ProfileMenu({ coach, coaches }: { coach: Coach; coaches: Coach[]
     setOpen(false)
     buttonRef.current?.focus()
     if (c.id === coach.id) return
-    dispatch(coachSelected(c.id))
-    navigate('/') // the open learner may belong to the other center
+    if (pathname === '/') {
+      dispatch(coachSelected(c.id))
+    } else {
+      pendingCoachId.current = c.id
+      navigate('/')
+    }
   }
 
   const onMenuKey = (e: ReactKeyboardEvent) => {

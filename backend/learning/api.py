@@ -7,7 +7,6 @@ else's learner is a 404 (not 403, so ids do not leak across centers).
 """
 
 from django.db import IntegrityError, transaction
-from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.exceptions import NotFound, ParseError, PermissionDenied, ValidationError
 from rest_framework.response import Response
@@ -138,9 +137,16 @@ def detail(student: Student, learner: rules.Learner, as_of):
     return data
 
 
+def learner_or_404(qs, student_id: int) -> Student:
+    """One learner from a center-scoped queryset; same 404 whether missing or in another center."""
+    student = qs.filter(pk=student_id).first()
+    if student is None:
+        raise NotFound("This learner isn't in your center.")
+    return student
+
+
 def load_one(coach: Coach, student_id: int) -> Student:
-    qs = students_with_data(Student.objects.in_center(coach.center_id))
-    return get_object_or_404(qs, pk=student_id)
+    return learner_or_404(students_with_data(Student.objects.in_center(coach.center_id)), student_id)
 
 
 # ---------------------------------------------------------------- views
@@ -206,9 +212,7 @@ class EnrollView(APIView):
 
         with transaction.atomic():
             # Lock the learner row so two enrolls for the same learner run one at a time.
-            student = get_object_or_404(
-                Student.objects.in_center(coach.center_id).select_for_update(), pk=student_id
-            )
+            student = learner_or_404(Student.objects.in_center(coach.center_id).select_for_update(), student_id)
             course = Course.objects.filter(pk=course_id).first()
             if course is None:
                 raise ValidationError({"course_id": "No such course."})
@@ -253,12 +257,12 @@ class NotesView(APIView):
 
     def get(self, request, student_id):
         coach = coach_from(request)
-        student = get_object_or_404(Student.objects.in_center(coach.center_id), pk=student_id)
+        student = learner_or_404(Student.objects.in_center(coach.center_id), student_id)
         return Response([note_json(n) for n in student.notes.select_related("coach")])
 
     def post(self, request, student_id):
         coach = coach_from(request)
-        student = get_object_or_404(Student.objects.in_center(coach.center_id), pk=student_id)
+        student = learner_or_404(Student.objects.in_center(coach.center_id), student_id)
         body = request.data.get("body")
         if not isinstance(body, str) or not body.strip():
             raise ValidationError({"body": "Write something before saving the note."})

@@ -58,7 +58,9 @@ def test_coach_sees_only_their_center(meera, arjun):
 
 
 def test_other_centers_learner_is_404_for_read_and_enroll(meera):
-    assert meera.get(f"/api/students/{sid('s5')}/").status_code == 404
+    r = meera.get(f"/api/students/{sid('s5')}/")
+    assert r.status_code == 404
+    assert r.json()["detail"] == "This learner isn't in your center."
     r = meera.post(f"/api/students/{sid('s5')}/enrollments/", {"course_id": cid("c6")}, format="json")
     assert r.status_code == 404
 
