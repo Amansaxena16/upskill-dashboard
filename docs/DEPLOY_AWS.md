@@ -1,4 +1,16 @@
-# Deploy on AWS (EC2 + Docker Compose)
+# Deploy on AWS (Lightsail or EC2 + Docker Compose)
+
+## What the live demo uses: Lightsail
+- Instance: Ubuntu 24.04, $7 plan (1 GB RAM), Sydney. Static IP attached; firewall allows 22 and 80.
+- Launch script (runs on first boot): adds 2 GB swap (so image builds fit in 1 GB) and installs Docker:
+  ```bash
+  fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  curl -fsSL https://get.docker.com | sh && usermod -aG docker ubuntu
+  ```
+- Then steps 3–4 below in the browser SSH terminal (`DJANGO_ALLOWED_HOSTS=<STATIC_IP>,localhost,backend`, `APP_PORT=80`).
+
+The EC2 route below is the same apart from step 1.
 
 The simplest path: one small EC2 instance runs all three containers (Postgres, Django, nginx).
 Good enough for a demo; see "Later" for the production shape.

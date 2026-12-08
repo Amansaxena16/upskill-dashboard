@@ -538,9 +538,6 @@ code {
 .learner-row__last {
   font-size: 13px;
 }
-.learner-row__last {
-  text-align: right;
-}
 .learner-row__next {
   font-size: 14px;
 }
@@ -676,7 +673,6 @@ code {
   gap: 4px;
 }
 .ledger__last {
-  text-align: right;
   font-size: 13px;
 }
 .new-flag {
@@ -867,9 +863,6 @@ code {
     grid-column: auto;
     grid-row: auto;
   }
-  .learner-row__last {
-    text-align: left;
-  }
   .learner-row__next {
     color: var(--grey);
   }
@@ -966,4 +959,12 @@ code {
     bottom: 96px;
     max-width: none;
   }
+}
+
+/* Last active: number + optional "at risk in Xh" hint, left-aligned under its heading. */
+.last-active {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }

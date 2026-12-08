@@ -20,7 +20,7 @@ Export: `claude-design-export/Upskill Coach Dashboard.dc.html` (open in a browse
 | vermilion | `#D9480F` | at-risk only |
 | moss | `#2F6B3A` | on-track only |
 
-Fonts (Google Fonts): **Instrument Serif** (names, headings) · **IBM Plex Sans** 400/500/600 (UI) · **IBM Plex Mono** 400/500 (all numbers, tabular figures).
+Fonts (Google Fonts): **PT Serif** 400/700 (names, headings) · **IBM Plex Sans** 400/500/600 (UI and numbers, tabular figures). Changed from the original export (Instrument Serif + IBM Plex Mono) for readability.
 
 Type scale: display serif 72/68 · h2 serif 32 · name serif 24 · body sans 16/15/14 · label sans 11 caps · data mono 13.
 Spacing: 4/8 grid · radius 0–2px · 1px rules · buttons min 44px tall, square.
