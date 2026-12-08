@@ -3,12 +3,11 @@ import { Link, Route, Routes } from 'react-router-dom'
 import { asApiError } from '../api/baseQuery'
 import { useGetMetaQuery } from '../api/upskillApi'
 import { EmptyState, ErrorState, SkeletonRows } from '../components/States'
-import { CoachSwitcher } from '../features/coach/CoachSwitcher'
+import { ProfileMenu } from '../features/coach/ProfileMenu'
 import { useCoach } from '../features/coach/useCoach'
 import { LearnerPage } from '../features/learners/LearnerPage'
 import { TriagePage } from '../features/learners/TriagePage'
 import { Toaster } from '../features/notifications/Toaster'
-import { asOfLabel } from '../lib/format'
 
 export function AppShell() {
   const { coach, coaches, isLoading, isError, error, refetch } = useCoach()
@@ -35,12 +34,7 @@ export function AppShell() {
         <Link to="/" className="wordmark">
           Upskill
         </Link>
-        {coach && <CoachSwitcher coach={coach} coaches={coaches} />}
-        {meta.data && (
-          <span className="stamp mono" title="All statuses are computed at this moment (UPSKILL_AS_OF).">
-            {asOfLabel(meta.data.as_of)}
-          </span>
-        )}
+        {coach && <ProfileMenu coach={coach} coaches={coaches} />}
       </header>
       <main className="app-main">{body}</main>
       <Toaster />

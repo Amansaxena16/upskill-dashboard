@@ -35,13 +35,6 @@ export function inactiveDays(idleHours: number): string {
   return `inactive ${d} day${d === 1 ? '' : 's'}`
 }
 
-export function asOfLabel(iso: string): string {
-  const d = new Date(iso)
-  const date = d.toLocaleDateString('en-GB', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric' })
-  const time = d.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' })
-  return `As of ${date}, ${time} IST`
-}
-
 export function weekdayInitial(isoDate: string): string {
   return new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' })
 }
